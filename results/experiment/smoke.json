@@ -1,0 +1,108 @@
+{
+  "source": "ui/sample-papers.json",
+  "rubric": {
+    "criteria": [
+      {
+        "title": "Control Group",
+        "test": "A new study should include a control group to ensure the observed effects are not due to other variables.",
+        "basis": "Example 2 lacks a control group, making it difficult to attribute the observed improvement solely to the spacing feedback. Example 4 does not include a control group, which limits the validity of the success claim to the specific city and time period."
+      },
+      {
+        "title": "Random Assignment",
+        "test": "Random assignment helps to ensure that the groups are comparable and that observed differences are due to the intervention.",
+        "basis": "Example 3 uses random assignment to assign docking stations to reminder groups, which supports a causal comparison. Example 4 does not use random assignment, which could introduce bias and limit the generalizability of the results."
+      },
+      {
+        "title": "Longitudinal Data",
+        "test": "Studies should include longitudinal data to assess the long-term effects of the intervention.",
+        "basis": "Example 1 includes a follow-up period beyond the initial four weeks, which supports the causal comparison. Example 4 does not include a follow-up period, which limits the ability to assess long-term effects."
+      },
+      {
+        "title": "Generalizability",
+        "test": "Studies should consider the generalizability of their findings to other settings and populations.",
+        "basis": "Example 3's study is limited to one city and one season, which limits the generalizability of the results. Example 4 does not consider the generalizability of the results to other cities and times."
+      },
+      {
+        "title": "Experimental Design",
+        "test": "Studies should employ a well-designed experimental setup to minimize confounding variables.",
+        "basis": "Example 3 uses a well-designed experiment with random assignment, which supports a causal comparison. Example 4 does not use a well-designed experiment, which could introduce confounding variables."
+      }
+    ],
+    "example_hashes": [
+      "6cd9c8a5b0b26700c150a50869ea32014c638128b74802a13d67b3fff8233998",
+      "77296752dcec9e6c419957af60dc03c3507baf63045b830ae697915688770f13",
+      "8e0e14b4d3a3b9d93cace89957e5d53f6a673005e2f0d874e546e2e46f01f71d",
+      "ea3b50bbb955ad95aa9fd54bb966de9b948275e5ab6328257758c25d1a2f5a7e"
+    ],
+    "learned_by": "ollama/qwen2.5:3b",
+    "n_examples": 4
+  },
+  "assessments": [
+    {
+      "expected": "good",
+      "good": false,
+      "model": "ollama/qwen2.5:3b",
+      "checks": [
+        {
+          "title": "Control Group",
+          "passed": false,
+          "reason": "The paper does not discuss the presence or absence of a control group."
+        },
+        {
+          "title": "Random Assignment",
+          "passed": true,
+          "reason": "Random assignment is mentioned, but the study is not described as a controlled experiment."
+        },
+        {
+          "title": "Longitudinal Data",
+          "passed": false,
+          "reason": "The study is not described as having longitudinal data."
+        },
+        {
+          "title": "Generalizability",
+          "passed": false,
+          "reason": "The study is not described as considering generalizability to other settings and populations."
+        },
+        {
+          "title": "Experimental Design",
+          "passed": false,
+          "reason": "The study is not described as employing a well-designed experimental setup."
+        }
+      ],
+      "used_excerpt_notes": false
+    },
+    {
+      "expected": "bad",
+      "good": false,
+      "model": "ollama/qwen2.5:3b",
+      "checks": [
+        {
+          "title": "Control Group",
+          "passed": false,
+          "reason": "The paper does not mention the inclusion of a control group, which is a requirement for ensuring that observed effects are not due to other variables."
+        },
+        {
+          "title": "Random Assignment",
+          "passed": false,
+          "reason": "The paper does not mention random assignment, which is a requirement for ensuring that groups are comparable and that observed differences are due to the intervention."
+        },
+        {
+          "title": "Longitudinal Data",
+          "passed": false,
+          "reason": "The paper does not mention the inclusion of longitudinal data, which is a requirement for assessing the long-term effects of the intervention."
+        },
+        {
+          "title": "Generalizability",
+          "passed": false,
+          "reason": "The paper does not mention consideration of generalizability to other settings and populations, which is a requirement for the study's findings."
+        },
+        {
+          "title": "Experimental Design",
+          "passed": false,
+          "reason": "The paper does not mention the use of a well-designed experimental setup to minimize confounding variables, which is a requirement for the study's findings."
+        }
+      ],
+      "used_excerpt_notes": false
+    }
+  ]
+}

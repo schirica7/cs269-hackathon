@@ -1,0 +1,77 @@
+{
+ "bad_example_ids": [],
+ "infer": [
+  {
+   "id": "c1",
+   "title": "Format Correctness",
+   "description": "The output is in Markdown format and does not exceed 300 words.",
+   "eval_type": "code",
+   "source": "llm"
+  },
+  {
+   "id": "c2",
+   "title": "Feature vs Benefit Clarity",
+   "description": "The product description clearly distinguishes between features and benefits without overpromising.",
+   "eval_type": "llm",
+   "source": "llm"
+  },
+  {
+   "id": "c3",
+   "title": "Call to Action Presence",
+   "description": "The output includes a clear call to action for the buyer.",
+   "eval_type": "llm",
+   "source": "llm"
+  },
+  {
+   "id": "c4",
+   "title": "No Weaknesses Mentioned",
+   "description": "The output does not mention any weaknesses or flaws of the product.",
+   "eval_type": "llm",
+   "source": "llm"
+  },
+  {
+   "id": "c5",
+   "title": "No Repetitive Language",
+   "description": "The output does not contain any repetitive or generic language.",
+   "eval_type": "llm",
+   "source": "llm"
+  }
+ ],
+ "grade_first": [
+  {
+   "id": "c1",
+   "title": "Format Correctness",
+   "description": "The output is in Markdown format and does not exceed 300 words.",
+   "eval_type": "code",
+   "source": "llm"
+  },
+  {
+   "id": "c2",
+   "title": "Feature vs Benefit Clarity",
+   "description": "The product description clearly distinguishes between features and benefits without overpromising.",
+   "eval_type": "llm",
+   "source": "llm"
+  },
+  {
+   "id": "c3",
+   "title": "Call to Action Presence",
+   "description": "The output includes a clear call to action for the buyer.",
+   "eval_type": "llm",
+   "source": "llm"
+  },
+  {
+   "id": "c4",
+   "title": "No Weaknesses Mentioned",
+   "description": "The output does not mention any weaknesses or flaws of the product.",
+   "eval_type": "llm",
+   "source": "llm"
+  },
+  {
+   "id": "c5",
+   "title": "No Repetitive Language",
+   "description": "The output does not contain any repetitive or generic language.",
+   "eval_type": "llm",
+   "source": "llm"
+  }
+ ]
+}

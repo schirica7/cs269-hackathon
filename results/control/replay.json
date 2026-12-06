@@ -1,0 +1,95 @@
+{
+ "medical": {
+  "coverage": 1.0,
+  "ffr": 0.5161290322580645,
+  "alignment": 0.6521739130434783,
+  "e2_configs_reproduced": [
+   "haiku/isolated",
+   "haiku/criteria",
+   "sonnet/isolated",
+   "sonnet/criteria",
+   "opus/isolated",
+   "opus/criteria"
+  ],
+  "e3_reproduced": true,
+  "criteria_reproduced": true
+ },
+ "product": {
+  "coverage": 0.375,
+  "ffr": 0.2826086956521739,
+  "alignment": 0.49253731343283585,
+  "e2_configs_reproduced": [
+   "haiku/isolated",
+   "haiku/criteria",
+   "sonnet/isolated",
+   "sonnet/criteria",
+   "opus/isolated",
+   "opus/criteria"
+  ],
+  "e3_reproduced": true,
+  "criteria_reproduced": true,
+  "grade_first_alignment_16": 0.9364161849710982
+ },
+ "raw_good": 92,
+ "delivered_good": 100,
+ "n": 100,
+ "changed": [
+  "B00011JN5G",
+  "B088S9S9BD",
+  "B00ANIQPZ8",
+  "B004L152NE",
+  "B003PP0CPU",
+  "B07MBHXMPL",
+  "B00776E934",
+  "B000UK4Y5M"
+ ],
+ "detector_on_raw": {
+  "coverage": 1.0,
+  "ffr": 0.0,
+  "alignment": 1.0,
+  "n_bad": 8,
+  "n_good": 92,
+  "n_assertions": 1
+ },
+ "original_selection_on_delivered": {
+  "chosen": [
+   "p1_2",
+   "p2_1",
+   "p3_1",
+   "p4_2"
+  ],
+  "n": 100,
+  "known_false_fails": 26,
+  "unresolved": 8,
+  "ffr_bounds": [
+   0.26,
+   0.34
+  ]
+ },
+ "archived_agent_ffr_bounds": {
+  "haiku/isolated": [
+   0.43,
+   0.51
+  ],
+  "haiku/criteria": [
+   0.09,
+   0.17
+  ],
+  "sonnet/isolated": [
+   0.34,
+   0.42
+  ],
+  "sonnet/criteria": [
+   0.07,
+   0.15
+  ],
+  "opus/isolated": [
+   0.52,
+   0.6
+  ],
+  "opus/criteria": [
+   0.06,
+   0.14
+  ]
+ }
+}

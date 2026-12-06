@@ -1,0 +1,12 @@
+{
+  "examples": [
+    {"label":"good","text":"Spacing feedback in vocabulary study. We randomly assigned 48 learners to daily or weekly feedback on the same 40 words. After four weeks the daily group recalled 27 words on average, versus 22 in the weekly group. Assignment supports a causal comparison in this class. The study did not measure retention beyond week four."},
+    {"label":"bad","text":"Spacing feedback in vocabulary study. Learners used our new feedback tool and showed real improvement. Our experience proves that frequent feedback is the best approach for anyone learning a language."},
+    {"label":"good","text":"Reminder timing for shared bicycles. We assigned 12 docking stations by lottery to morning reminders or the usual signage. Over 30 days, mean overdue returns fell to 6 per station in the reminder group versus 9 in the signage group. One city's summer ridership limits generalization."},
+    {"label":"bad","text":"Reminder timing for shared bicycles. We put reminders at busy stations. The program was a great success. All cities should immediately adopt our reminders because people clearly return bicycles faster."}
+  ],
+  "held_out": [
+    {"expected":"good","text":"Printed instructions for telescope alignment. Sixty first-time users were randomly assigned a diagram or the original text directions. During the same ten-minute task, 22 of 30 diagram users aligned the telescope, compared with 15 of 30 readers. This single indoor trial cannot establish how either guide works outdoors."},
+    {"expected":"bad","text":"Printed instructions for telescope alignment. We gave a colorful guide to telescope users at our club. They enjoyed using it. The guide guarantees perfect alignment and should replace every other manual."}
+  ]
+}

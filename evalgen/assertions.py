@@ -39,7 +39,16 @@ def synthesize(criterion: dict, pipeline_prompt: str, example_outputs: list[str]
         "to be judged will be inserted (and may contain {inputs} for the pipeline inputs). The grader will answer with a "
         "JSON object {\"pass\": true|false, \"reason\": ...}; tell it that pass=true means the output satisfies the criterion.")
     r = llm.complete(prompt, system=SYNTH_SYSTEM, model=model, schema=PROMPT_SCHEMA, tag="synth")
-    return [{"type": "llm", "name": c["name"], "prompt": c["prompt"]} for c in r["structured"]["candidates"][:k]]
+    candidates = []
+    for candidate in r["structured"]["candidates"][:k]:
+        template = candidate["prompt"]
+        if "{output}" not in template:
+            template += "\n\nResponse to evaluate:\n{output}"
+        if model.startswith("ollama/"):
+            template += ('\n\nReturn only a JSON object with two fields: "pass" (true when the response '
+                         'satisfies the criterion, false otherwise) and "reason" (one short sentence).')
+        candidates.append({"type": "llm", "name": candidate["name"], "prompt": template})
+    return candidates
 
 _RUNNER = r'''
 import json, sys

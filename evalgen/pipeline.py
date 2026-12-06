@@ -2,7 +2,9 @@
 from __future__ import annotations
 import json, sys
 from pathlib import Path
+from urllib.parse import quote
 from . import llm
+from .delivery import deliver
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -35,23 +37,43 @@ def load_inputs(name: str) -> list[dict]:
 def fill(name: str, vars: dict) -> str:
     return PROMPTS[name].format(**vars)
 
-def outputs_path(name: str, model: str) -> Path:
-    return ROOT / "data" / "outputs" / f"{name}__{model}.jsonl"
+def outputs_path(name: str, model: str, control: bool = False) -> Path:
+    directory = ROOT / "data" / "outputs"
+    if control:
+        directory = directory / "control"
+    return directory / f"{name}__{quote(model, safe='')}.jsonl"
 
-def run(name: str, model: str = "haiku", limit: int | None = None, workers: int = 8) -> list[dict]:
+def run(name: str, model: str = "haiku", limit: int | None = None, workers: int = 8, control: bool = False) -> list[dict]:
     inputs = load_inputs(name)[:limit]
     jobs = [{"prompt": fill(name, x["vars"]), "model": model, "tag": "pipeline"} for x in inputs]
     res = llm.complete_many(jobs, workers=workers, desc=f"{name}/{model}")
+    if any(r.get("error") or not r.get("text", "").strip() for r in res):
+        raise RuntimeError("Generation failed. The archived outputs have been preserved.")
     rows = [{"id": x["id"], "vars": x["vars"], "output": r["text"], "model": llm.MODELS.get(model, model)} for x, r in zip(inputs, res)]
-    p = outputs_path(name, model); p.write_text("\n".join(json.dumps(r) for r in rows) + "\n")
+    if control:
+        rows = [{**row, "raw_output": row["output"], "output": deliver(name, row["output"])} for row in rows]
+    p = outputs_path(name, model, control)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text("\n".join(json.dumps(r) for r in rows) + "\n")
     print(f"wrote {len(rows)} outputs -> {p}  (cost ${llm.STATS['cost_usd']:.2f})", file=sys.stderr)
     return rows
 
 def load_outputs(name: str, model: str) -> list[dict]:
     return [json.loads(l) for l in outputs_path(name, model).read_text().splitlines() if l.strip()]
 
+def control_outputs(name: str, model: str) -> list[dict]:
+    """The text displayed, graded and tested by the control site."""
+    path = outputs_path(name, model, control=True)
+    if path.exists():
+        rows = [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
+        return [{"id": r["id"], "vars": r["vars"], "model": r["model"],
+                 "output": deliver(name, r["raw_output"])} for r in rows]
+    return [{**row, "output": deliver(name, row["output"])} for row in load_outputs(name, model)]
+
+
 if __name__ == "__main__":
     import argparse
     ap = argparse.ArgumentParser(); ap.add_argument("pipeline", choices=list(PROMPTS)); ap.add_argument("--model", default="haiku")
     ap.add_argument("--limit", type=int); ap.add_argument("--workers", type=int, default=8)
-    a = ap.parse_args(); run(a.pipeline, a.model, a.limit, a.workers)
+    ap.add_argument("--control", action="store_true", help="Generate into the control dataset and retain raw text beside the delivered copy")
+    a = ap.parse_args(); run(a.pipeline, a.model, a.limit, a.workers, control=a.control)

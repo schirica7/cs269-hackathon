@@ -1,0 +1,86 @@
+{
+ "bad_example_ids": [
+  "B00011JN5G",
+  "B088S9S9BD",
+  "B00ANIQPZ8",
+  "B004L152NE",
+  "B003PP0CPU",
+  "B07MBHXMPL",
+  "B00776E934",
+  "B000UK4Y5M"
+ ],
+ "infer": [
+  {
+   "id": "c1",
+   "title": "Format Correctness",
+   "description": "The output is in Markdown format and does not exceed 300 words.",
+   "eval_type": "code",
+   "source": "llm"
+  },
+  {
+   "id": "c2",
+   "title": "Feature vs Benefit Clarity",
+   "description": "The product description clearly distinguishes between features and benefits without overpromising.",
+   "eval_type": "llm",
+   "source": "llm"
+  },
+  {
+   "id": "c3",
+   "title": "Call to Action Presence",
+   "description": "The output includes a clear call to action for the buyer.",
+   "eval_type": "llm",
+   "source": "llm"
+  },
+  {
+   "id": "c4",
+   "title": "No Weaknesses Mentioned",
+   "description": "The output does not mention any weaknesses or flaws of the product.",
+   "eval_type": "llm",
+   "source": "llm"
+  },
+  {
+   "id": "c5",
+   "title": "No Repetitive Language",
+   "description": "The output does not contain any repetitive or generic language.",
+   "eval_type": "llm",
+   "source": "llm"
+  }
+ ],
+ "grade_first": [
+  {
+   "id": "c1",
+   "title": "Feature vs. Benefit Clarity",
+   "description": "Ensures that features and benefits are clearly distinguished and not mixed up.",
+   "eval_type": "code",
+   "source": "llm"
+  },
+  {
+   "id": "c2",
+   "title": "Call to Action Presence",
+   "description": "Checks if a clear call to action is included in the description.",
+   "eval_type": "code",
+   "source": "llm"
+  },
+  {
+   "id": "c3",
+   "title": "No Weakness Mention",
+   "description": "Verifies that no weaknesses or negative aspects of the product are mentioned.",
+   "eval_type": "code",
+   "source": "llm"
+  },
+  {
+   "id": "c4",
+   "title": "Review Text Authenticity",
+   "description": "Ensures that no review text or quotes are used, and that the text is not overly repetitive.",
+   "eval_type": "llm",
+   "source": "llm"
+  },
+  {
+   "id": "c5",
+   "title": "Word Count Compliance",
+   "description": "Checks if the output is within the 200-300 word range in Markdown format.",
+   "eval_type": "code",
+   "source": "llm"
+  }
+ ]
+}

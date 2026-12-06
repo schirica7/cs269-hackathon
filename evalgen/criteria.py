@@ -10,7 +10,8 @@ CRITERIA_SCHEMA = {"type": "object", "properties": {"criteria": {"type": "array"
 SUGGEST_SYSTEM = ("You are an expert at evaluating outputs of LLM pipelines. You help developers write concise, binary "
                   "(pass/fail) evaluation criteria for the responses produced by a prompt template.")
 
-def suggest(pipeline_prompt: str, model: str = "opus", n: int = 5, graded_examples: list[dict] | None = None) -> list[dict]:
+def suggest(pipeline_prompt: str, model: str = "opus", n: int = 5, graded_examples: list[dict] | None = None,
+            cache_only: bool = False) -> list[dict]:
     ex = ""
     if graded_examples:
         ex = "\n\nThe developer has already graded some outputs. Bad outputs with their feedback:\n" + "\n".join(
@@ -19,7 +20,7 @@ def suggest(pipeline_prompt: str, model: str = "opus", n: int = 5, graded_exampl
               f"Suggest {n} distinct binary evaluation criteria that an output should satisfy. Each criterion needs a short title, "
               "a one-sentence description precise enough to implement, and eval_type: 'code' if a plain Python function could "
               "check it reliably (format, counts, forbidden strings), or 'llm' if judging it needs language understanding." + ex)
-    r = llm.complete(prompt, system=SUGGEST_SYSTEM, model=model, schema=CRITERIA_SCHEMA, tag="suggest")
+    r = llm.complete(prompt, system=SUGGEST_SYSTEM, model=model, schema=CRITERIA_SCHEMA, tag="suggest", cache_only=cache_only)
     out = []
     for i, c in enumerate(r["structured"]["criteria"]):
         out.append({"id": f"c{i+1}", **c, "source": "llm"})

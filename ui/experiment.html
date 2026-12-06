@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paper experiment · EvalAGenT</title><link rel="stylesheet" href="/ui/site.css"></head>
+<body>
+<header class="site-head"><a class="brand" href="/control">EvalAGenT</a><nav aria-label="Versions"><a href="/control">Control</a><a href="/experiment" aria-current="page">Experiment</a></nav></header>
+<main>
+<div class="intro"><h1>Learn a paper rubric</h1><p>Label examples of good and bad papers. The evaluator infers what distinguishes them, then grades new papers against the same criteria.</p><p id="paper-model" class="muted" hidden></p></div>
+<div class="paper-layout">
+<section class="panel"><h2>Calibration papers</h2><p class="muted">Use text, Markdown or a PDF with selectable text. Include at least one example of each grade.</p>
+<div id="examples"></div>
+<div class="actions"><button id="add">Add paper</button><button id="samples">Load sample abstracts</button><button id="learn" class="primary">Learn rubric</button></div>
+<div id="learn-status" class="status" role="status"></div>
+</section>
+<div>
+<section class="panel"><h2>Learned rubric</h2><div id="rules"></div></section>
+<section class="panel"><h2>Grade a new paper</h2><p class="muted">A paper passes when it meets every criterion.</p>
+<label for="target">Paper text</label><textarea id="target" rows="7" placeholder="Paste a paper the evaluator has not seen."></textarea>
+<label class="file">Read from file <input id="target-file" type="file" accept=".txt,.md,.pdf"></label>
+<div class="actions"><button class="primary" id="grade" disabled>Grade paper</button></div>
+<div class="status" id="grade-status" role="status"></div><div id="assessment" aria-live="polite"></div>
+</section></div>
+</div>
+</main><script src="/ui/papers.js"></script></body></html>

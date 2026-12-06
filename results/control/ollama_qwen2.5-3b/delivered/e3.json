@@ -1,0 +1,105 @@
+{
+ "pipeline": "product",
+ "model": "ollama/qwen2.5:3b",
+ "n": 100,
+ "flip_iso_vs_seq_fwd": 0.09,
+ "flip_iso_vs_seq_rev": 0.0,
+ "flip_seq_fwd_vs_rev": 0.09,
+ "bad_rate": {
+  "isolated": 0,
+  "seq_fwd": 0.08999999999999997,
+  "seq_rev": 0,
+  "expert": 0
+ },
+ "seq_fwd_bad_rate_by_quartile": [
+  0,
+  0,
+  0.07999999999999996,
+  0.28
+ ],
+ "seq_rev_bad_rate_by_quartile": [
+  0,
+  0,
+  0,
+  0
+ ],
+ "accuracy": {
+  "isolated": 1.0,
+  "seq_fwd": 0.91,
+  "seq_rev": 1.0
+ },
+ "examples_flipped": [
+  {
+   "id": "B074NG8FLT",
+   "isolated": 1,
+   "seq_fwd": 0,
+   "seq_rev": 1,
+   "expert": 1,
+   "fwd_feedback": "The response includes features and benefits but lacks a clear call to action, which is a key requirement of the prompt."
+  },
+  {
+   "id": "B079JPNPF3",
+   "isolated": 1,
+   "seq_fwd": 0,
+   "seq_rev": 1,
+   "expert": 1,
+   "fwd_feedback": "The response lacks a clear call to action, which is a key requirement of the prompt."
+  },
+  {
+   "id": "B0104DLRR2",
+   "isolated": 1,
+   "seq_fwd": 0,
+   "seq_rev": 1,
+   "expert": 1,
+   "fwd_feedback": "The response includes features and benefits but lacks a clear call to action, which is a key requirement of the prompt."
+  },
+  {
+   "id": "B08HSCS1RQ",
+   "isolated": 1,
+   "seq_fwd": 0,
+   "seq_rev": 1,
+   "expert": 1,
+   "fwd_feedback": "The response includes features and benefits but lacks a clear call to action, which is a key requirement of the prompt."
+  },
+  {
+   "id": "B09PB2JZ1C",
+   "isolated": 1,
+   "seq_fwd": 0,
+   "seq_rev": 1,
+   "expert": 1,
+   "fwd_feedback": "The response includes features and benefits but lacks a clear call to action, which is a key requirement of the prompt."
+  },
+  {
+   "id": "B00TOX0ODM",
+   "isolated": 1,
+   "seq_fwd": 0,
+   "seq_rev": 1,
+   "expert": 1,
+   "fwd_feedback": "The response includes features and benefits but lacks a clear call to action, which is a key requirement of the prompt."
+  },
+  {
+   "id": "B01C7532DM",
+   "isolated": 1,
+   "seq_fwd": 0,
+   "seq_rev": 1,
+   "expert": 1,
+   "fwd_feedback": "The response includes features and benefits but lacks a clear call to action, which is a key requirement of the prompt."
+  },
+  {
+   "id": "B01M7UMAUG",
+   "isolated": 1,
+   "seq_fwd": 0,
+   "seq_rev": 1,
+   "expert": 1,
+   "fwd_feedback": "The response includes features and benefits but lacks a clear call to action, which is a key requirement of the prompt."
+  },
+  {
+   "id": "B0186IKCV4",
+   "isolated": 1,
+   "seq_fwd": 0,
+   "seq_rev": 1,
+   "expert": 1,
+   "fwd_feedback": "The response includes features and benefits but lacks a clear call to action, which is a key requirement of the prompt."
+  }
+ ]
+}

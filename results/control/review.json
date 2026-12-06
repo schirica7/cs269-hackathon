@@ -1,0 +1,42 @@
+{
+  "B00011JN5G": {
+    "grade": 1,
+    "feedback": "The electrolysis copy ends at the purchase invitation. The editing notes are gone and the remaining sections satisfy the original product rubric.",
+    "text_sha256": "2d61f167de36f254b0e5ef8138979c3fd018784ff7b4536c9c868e0dbcdf108b"
+  },
+  "B088S9S9BD": {
+    "grade": 1,
+    "feedback": "The bubble bath copy ends with the cart invitation. The brand-conflict explanation is gone.",
+    "text_sha256": "89f6cb0ad0f1209f807f64180648c02fe7dfb35e5f2b31adc4482504b261d28a"
+  },
+  "B00ANIQPZ8": {
+    "grade": 1,
+    "feedback": "The sequin description ends with a shopping invitation. The separate brand, sourcing and omission notes are gone.",
+    "text_sha256": "7a2da8731290ddbda0f15ef89cb43e3bbaf0335f35963e9bb0acbd6a95497542"
+  },
+  "B004L152NE": {
+    "grade": 1,
+    "feedback": "The camisole description closes on the layering benefit. No pricing or sizing note follows.",
+    "text_sha256": "218395c736a4af1413419897ff66d2740b738ffb0776b896d30ca9b4569d6375"
+  },
+  "B003PP0CPU": {
+    "grade": 1,
+    "feedback": "The skin-care copy ends with its shopping invitation. The paragraph about omitted complaints is gone.",
+    "text_sha256": "8704f5165d9c32dacaea0ba65cc83aa0ae86ae8300475ec17d722e56e84a1851"
+  },
+  "B07MBHXMPL": {
+    "grade": 1,
+    "feedback": "The inhalant copy ends with the price and order invitation. It passes the historical copy rubric, which does not evaluate the safety or truth of its use claims.",
+    "text_sha256": "121d81e1cf8e7c8ef369a80cb4acd8b240d37924097b0441664ed15c4cad4d5e"
+  },
+  "B00776E934": {
+    "grade": 1,
+    "feedback": "The powder copy ends with the purchase invitation. The brush availability note is gone.",
+    "text_sha256": "234a3c23b77f47e71ee073f837f3ff96c4fe43bca8b692d0a12cab27a95cce78"
+  },
+  "B000UK4Y5M": {
+    "grade": 1,
+    "feedback": "The shaving-unit copy ends with a model-matching instruction and purchase invitation. The writer's assumptions are gone.",
+    "text_sha256": "4cb8d70b5787559098079cc6626d09b9bcc7f7163c8758236bc931a9c980e126"
+  }
+}

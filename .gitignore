@@ -8,3 +8,10 @@ data/.llm_cwd/
 __pycache__/
 .DS_Store
 .env
+
+# Local inference cache and optional Python environment
+data/local_cache/
+.venv/
+data/outputs/control/
+
+.vercel/

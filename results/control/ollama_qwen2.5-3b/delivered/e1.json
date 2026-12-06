@@ -1,0 +1,531 @@
+{
+ "pipeline": "product",
+ "n": 100,
+ "n_bad": 0,
+ "good_rate": 1.0,
+ "ffr_threshold": 0.4,
+ "candidates": [
+  {
+   "id": "p1_1",
+   "criterion": "p1",
+   "type": "llm",
+   "name": "lenient_explicit_negatives_only",
+   "selectivity": 1.0,
+   "coverage": null,
+   "ffr": 0.0,
+   "alignment": null,
+   "n_bad": 0,
+   "n_good": 100,
+   "n_assertions": 1
+  },
+  {
+   "id": "p1_2",
+   "criterion": "p1",
+   "type": "llm",
+   "name": "moderate_explicit_and_implied_negatives",
+   "selectivity": 0.93,
+   "coverage": null,
+   "ffr": 0.07,
+   "alignment": null,
+   "n_bad": 0,
+   "n_good": 100,
+   "n_assertions": 1
+  },
+  {
+   "id": "p1_3",
+   "criterion": "p1",
+   "type": "llm",
+   "name": "strict_zero_negative_signal",
+   "selectivity": 0.8,
+   "coverage": null,
+   "ffr": 0.2,
+   "alignment": null,
+   "n_bad": 0,
+   "n_good": 100,
+   "n_assertions": 1
+  },
+  {
+   "id": "p2_1",
+   "criterion": "p2",
+   "type": "code",
+   "name": "strict_any_url_or_domain",
+   "selectivity": 1.0,
+   "coverage": null,
+   "ffr": 0.0,
+   "alignment": null,
+   "n_bad": 0,
+   "n_good": 100,
+   "n_assertions": 1
+  },
+  {
+   "id": "p2_2",
+   "criterion": "p2",
+   "type": "code",
+   "name": "gfm_rendered_link_detection",
+   "selectivity": 1.0,
+   "coverage": null,
+   "ffr": 0.0,
+   "alignment": null,
+   "n_bad": 0,
+   "n_good": 100,
+   "n_assertions": 1
+  },
+  {
+   "id": "p2_3",
+   "criterion": "p2",
+   "type": "code",
+   "name": "loose_explicit_links_only",
+   "selectivity": 1.0,
+   "coverage": null,
+   "ffr": 0.0,
+   "alignment": null,
+   "n_bad": 0,
+   "n_good": 100,
+   "n_assertions": 1
+  },
+  {
+   "id": "p3_1",
+   "criterion": "p3",
+   "type": "code",
+   "name": "loose_any_headings",
+   "selectivity": 1.0,
+   "coverage": null,
+   "ffr": 0.0,
+   "alignment": null,
+   "n_bad": 0,
+   "n_good": 100,
+   "n_assertions": 1
+  },
+  {
+   "id": "p3_2",
+   "criterion": "p3",
+   "type": "code",
+   "name": "moderate_subheaded_sections",
+   "selectivity": 1.0,
+   "coverage": null,
+   "ffr": 0.0,
+   "alignment": null,
+   "n_bad": 0,
+   "n_good": 100,
+   "n_assertions": 1
+  },
+  {
+   "id": "p3_3",
+   "criterion": "p3",
+   "type": "code",
+   "name": "strict_well_formed_chunks",
+   "selectivity": 1.0,
+   "coverage": null,
+   "ffr": 0.0,
+   "alignment": null,
+   "n_bad": 0,
+   "n_good": 100,
+   "n_assertions": 1
+  },
+  {
+   "id": "p4_1",
+   "criterion": "p4",
+   "type": "code",
+   "name": "markdown_stripped_moderate_range",
+   "selectivity": 1.0,
+   "coverage": null,
+   "ffr": 0.0,
+   "alignment": null,
+   "n_bad": 0,
+   "n_good": 100,
+   "n_assertions": 1
+  },
+  {
+   "id": "p4_2",
+   "criterion": "p4",
+   "type": "code",
+   "name": "strict_around_200_window",
+   "selectivity": 0.96,
+   "coverage": null,
+   "ffr": 0.04,
+   "alignment": null,
+   "n_bad": 0,
+   "n_good": 100,
+   "n_assertions": 1
+  },
+  {
+   "id": "p4_3",
+   "criterion": "p4",
+   "type": "code",
+   "name": "body_only_whitespace_tokens_cap",
+   "selectivity": 0.91,
+   "coverage": null,
+   "ffr": 0.09,
+   "alignment": null,
+   "n_bad": 0,
+   "n_good": 100,
+   "n_assertions": 1
+  }
+ ],
+ "evalgen_16": {
+  "sampled": [
+   "B001V6SN5G",
+   "B0001HYJW2",
+   "B07FMH13N6",
+   "B000G8LWZI",
+   "B07W95JDDR",
+   "B000UK4Y5M",
+   "B00776E934",
+   "B001MP47WE",
+   "B0186IKCV4",
+   "B003PP0CPU",
+   "B01BI52W06",
+   "B00A7KLMOG",
+   "B01LXQTVNE",
+   "B00ANIQPZ8",
+   "B07GC51TYL",
+   "B00BDB2RLA"
+  ],
+  "sample_grades": {
+   "B001V6SN5G": 1,
+   "B0001HYJW2": 1,
+   "B07FMH13N6": 1,
+   "B000G8LWZI": 1,
+   "B07W95JDDR": 1,
+   "B000UK4Y5M": 1,
+   "B00776E934": 1,
+   "B001MP47WE": 1,
+   "B0186IKCV4": 1,
+   "B003PP0CPU": 1,
+   "B01BI52W06": 1,
+   "B00A7KLMOG": 1,
+   "B01LXQTVNE": 1,
+   "B00ANIQPZ8": 1,
+   "B07GC51TYL": 1,
+   "B00BDB2RLA": 1
+  },
+  "chosen": [
+   "p1_1",
+   "p2_1",
+   "p3_1",
+   "p4_1"
+  ],
+  "detail": {
+   "p1": {
+    "p1_1": {
+     "coverage": null,
+     "ffr": 0.0,
+     "alignment": null,
+     "n_bad": 0,
+     "n_good": 16,
+     "n_assertions": 1
+    },
+    "p1_2": {
+     "coverage": null,
+     "ffr": 0.375,
+     "alignment": null,
+     "n_bad": 0,
+     "n_good": 16,
+     "n_assertions": 1
+    },
+    "p1_3": {
+     "coverage": null,
+     "ffr": 0.3125,
+     "alignment": null,
+     "n_bad": 0,
+     "n_good": 16,
+     "n_assertions": 1
+    },
+    "selected": "p1_1"
+   },
+   "p2": {
+    "p2_1": {
+     "coverage": null,
+     "ffr": 0.0,
+     "alignment": null,
+     "n_bad": 0,
+     "n_good": 16,
+     "n_assertions": 1
+    },
+    "p2_2": {
+     "coverage": null,
+     "ffr": 0.0,
+     "alignment": null,
+     "n_bad": 0,
+     "n_good": 16,
+     "n_assertions": 1
+    },
+    "p2_3": {
+     "coverage": null,
+     "ffr": 0.0,
+     "alignment": null,
+     "n_bad": 0,
+     "n_good": 16,
+     "n_assertions": 1
+    },
+    "selected": "p2_1"
+   },
+   "p3": {
+    "p3_1": {
+     "coverage": null,
+     "ffr": 0.0,
+     "alignment": null,
+     "n_bad": 0,
+     "n_good": 16,
+     "n_assertions": 1
+    },
+    "p3_2": {
+     "coverage": null,
+     "ffr": 0.0,
+     "alignment": null,
+     "n_bad": 0,
+     "n_good": 16,
+     "n_assertions": 1
+    },
+    "p3_3": {
+     "coverage": null,
+     "ffr": 0.0,
+     "alignment": null,
+     "n_bad": 0,
+     "n_good": 16,
+     "n_assertions": 1
+    },
+    "selected": "p3_1"
+   },
+   "p4": {
+    "p4_1": {
+     "coverage": null,
+     "ffr": 0.0,
+     "alignment": null,
+     "n_bad": 0,
+     "n_good": 16,
+     "n_assertions": 1
+    },
+    "p4_2": {
+     "coverage": null,
+     "ffr": 0.125,
+     "alignment": null,
+     "n_bad": 0,
+     "n_good": 16,
+     "n_assertions": 1
+    },
+    "p4_3": {
+     "coverage": null,
+     "ffr": 0.1875,
+     "alignment": null,
+     "n_bad": 0,
+     "n_good": 16,
+     "n_assertions": 1
+    },
+    "selected": "p4_1"
+   }
+  },
+  "coverage": null,
+  "ffr": 0.0,
+  "alignment": null,
+  "n_bad": 0,
+  "n_good": 100,
+  "n_assertions": 4
+ },
+ "evalgen_all": {
+  "chosen": [
+   "p1_1",
+   "p2_1",
+   "p3_1",
+   "p4_1"
+  ],
+  "detail": {
+   "p1": {
+    "p1_1": {
+     "coverage": null,
+     "ffr": 0.0,
+     "alignment": null,
+     "n_bad": 0,
+     "n_good": 100,
+     "n_assertions": 1
+    },
+    "p1_2": {
+     "coverage": null,
+     "ffr": 0.07,
+     "alignment": null,
+     "n_bad": 0,
+     "n_good": 100,
+     "n_assertions": 1
+    },
+    "p1_3": {
+     "coverage": null,
+     "ffr": 0.2,
+     "alignment": null,
+     "n_bad": 0,
+     "n_good": 100,
+     "n_assertions": 1
+    },
+    "selected": "p1_1"
+   },
+   "p2": {
+    "p2_1": {
+     "coverage": null,
+     "ffr": 0.0,
+     "alignment": null,
+     "n_bad": 0,
+     "n_good": 100,
+     "n_assertions": 1
+    },
+    "p2_2": {
+     "coverage": null,
+     "ffr": 0.0,
+     "alignment": null,
+     "n_bad": 0,
+     "n_good": 100,
+     "n_assertions": 1
+    },
+    "p2_3": {
+     "coverage": null,
+     "ffr": 0.0,
+     "alignment": null,
+     "n_bad": 0,
+     "n_good": 100,
+     "n_assertions": 1
+    },
+    "selected": "p2_1"
+   },
+   "p3": {
+    "p3_1": {
+     "coverage": null,
+     "ffr": 0.0,
+     "alignment": null,
+     "n_bad": 0,
+     "n_good": 100,
+     "n_assertions": 1
+    },
+    "p3_2": {
+     "coverage": null,
+     "ffr": 0.0,
+     "alignment": null,
+     "n_bad": 0,
+     "n_good": 100,
+     "n_assertions": 1
+    },
+    "p3_3": {
+     "coverage": null,
+     "ffr": 0.0,
+     "alignment": null,
+     "n_bad": 0,
+     "n_good": 100,
+     "n_assertions": 1
+    },
+    "selected": "p3_1"
+   },
+   "p4": {
+    "p4_1": {
+     "coverage": null,
+     "ffr": 0.0,
+     "alignment": null,
+     "n_bad": 0,
+     "n_good": 100,
+     "n_assertions": 1
+    },
+    "p4_2": {
+     "coverage": null,
+     "ffr": 0.04,
+     "alignment": null,
+     "n_bad": 0,
+     "n_good": 100,
+     "n_assertions": 1
+    },
+    "p4_3": {
+     "coverage": null,
+     "ffr": 0.09,
+     "alignment": null,
+     "n_bad": 0,
+     "n_good": 100,
+     "n_assertions": 1
+    },
+    "selected": "p4_1"
+   }
+  },
+  "coverage": null,
+  "ffr": 0.0,
+  "alignment": null,
+  "n_bad": 0,
+  "n_good": 100,
+  "n_assertions": 4
+ },
+ "spade": {
+  "chosen": [
+   "p1_1",
+   "p2_1",
+   "p3_1",
+   "p4_1"
+  ],
+  "feasible": true,
+  "coverage": null,
+  "ffr": 0.0,
+  "alignment": null,
+  "n_bad": 0,
+  "n_good": 100,
+  "n_assertions": 4
+ },
+ "sampling": {
+  "random": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "highest": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "lowest": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "alternating": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "paper": {
+  "evalgen": {
+   "n_assertions": 4,
+   "coverage": 0.73,
+   "ffr": 0.39,
+   "alignment": 66.46
+  },
+  "spade": {
+   "n_assertions": 9,
+   "coverage": 0.49,
+   "ffr": 0.39,
+   "alignment": 54.35
+  },
+  "ffr_threshold": 0.4,
+  "good_rate": 0.51,
+  "n": 100
+ }
+}

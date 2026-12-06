@@ -34,6 +34,13 @@ def agent_as_assertion(agent: dict, truth: dict) -> dict:
 
 def e1(name, gen="haiku", label="paper"):
     b = load_bundle(name, gen, label); truth = {o: g["grade"] for o, g in load_grades(name, gen).items()}
+    out = score_e1(name, b, truth)
+    print(f"[E1 {name}] good rate {out['good_rate']:.1%}; EvalGen-16 alignment {out['evalgen_16']['alignment']:.1%}", file=sys.stderr)
+    (RES / (f"e1_{name}.json" if label == "paper" else f"e1_{name}_{label}.json")).write_text(json.dumps(out, indent=1))
+    return out
+
+
+def score_e1(name, b, truth):
     thr = PAPER[name]["ffr_threshold"]
     out = {"pipeline": name, "n": len(truth), "n_bad": sum(1 for v in truth.values() if v == 0), "good_rate": sum(truth.values()) / len(truth), "ffr_threshold": thr,
            "candidates": [{"id": c["id"], "criterion": c["criterion_id"], "type": c["type"], "name": c["name"],
@@ -46,10 +53,6 @@ def e1(name, gen="haiku", label="paper"):
     # Fig 4: sampling policy study, 10 trials x 4 policies, 16 grades
     out["sampling"] = {p: [align.simulate_evalgen(b, truth, 16, p, thr, seed=s)["alignment"] for s in range(10)] for p in ["random", "highest", "lowest", "alternating"]}
     out["paper"] = PAPER[name]
-    (RES / (f"e1_{name}.json" if label == "paper" else f"e1_{name}_{label}.json")).write_text(json.dumps(out, indent=1, default=str))
-    print(f"[E1 {name}] good_rate={out['good_rate']:.2f} (paper {PAPER[name]['good_rate']})  EvalGen16: n={out['evalgen_16']['n_assertions']} cov={out['evalgen_16']['coverage']:.2f} ffr={out['evalgen_16']['ffr']:.2f} align={pct(out['evalgen_16']['alignment'])}  "
-          f"SPADE: n={out['spade']['n_assertions']} cov={out['spade']['coverage']:.2f} ffr={out['spade']['ffr']:.2f} align={pct(out['spade']['alignment'])} feasible={sp['feasible']}", file=sys.stderr)
-    for p, v in out["sampling"].items(): print(f"   policy {p:11s} mean align {statistics.mean(v)*100:5.1f}  sd {statistics.pstdev(v)*100:4.1f}", file=sys.stderr)
     return out
 
 def e2(name, gen="haiku", models=("haiku", "sonnet", "opus"), modes=("isolated", "criteria")):
@@ -60,17 +63,8 @@ def e2(name, gen="haiku", models=("haiku", "sonnet", "opus"), modes=("isolated",
         for mode in modes:
             key = f"{model}/{mode}"
             ag = grader.grade_many(pipeline.PROMPTS[name], outs, model=model, mode=mode, criteria=b["criteria"])
+            r = score_e2_agent(b, truth_rows, ag, thr)
             (ROOT / "data" / "grades" / f"{name}__{gen}__agent-{model}-{mode}.jsonl").write_text("\n".join(json.dumps({"id": o, **g}) for o, g in ag.items()) + "\n")
-            agent_grades = {o: g["grade"] for o, g in ag.items() if g["grade"] is not None}
-            r = {"vs_expert": agent_as_assertion(ag, truth_rows)}
-            # EvalGen driven by the agent's grades on the same 16 alternating-sampled outputs, scored on expert truth
-            r["evalgen_16_agent"] = align.simulate_evalgen(b, truth, 16, "alternating", thr, grade_source=agent_grades)
-            # Fully automated: agent grades everything (cheap), EvalGen selects on all of them, scored on expert truth
-            sel = align.select_evalgen(b["candidates"], b["results"], agent_grades, thr)
-            r["evalgen_all_agent"] = {"chosen": sel["chosen"], **align.metrics(b["results"], sel["chosen"], truth)}
-            # Disagreement examples
-            r["false_passes"] = [o for o in truth if truth[o] == 0 and agent_grades.get(o) == 1][:20]
-            r["false_fails"] = [{"id": o, "feedback": ag[o]["feedback"]} for o in truth if truth[o] == 1 and agent_grades.get(o) == 0][:20]
             res["agents"][key] = r
             v = r["vs_expert"]
             print(f"[E2 {name}] {key:16s} acc={v['accuracy']:.2f} agent_bad_rate={v['agent_bad_rate']:.2f} | as-assertion cov={v['coverage']:.2f} ffr={v['ffr']:.2f} align={pct(v['alignment'])} | "
@@ -78,12 +72,35 @@ def e2(name, gen="haiku", models=("haiku", "sonnet", "opus"), modes=("isolated",
     (RES / f"e2_{name}.json").write_text(json.dumps(res, indent=1, default=str))
     return res
 
+def score_e2_agent(b, truth_rows, ag, thr):
+    truth = {o: g["grade"] for o, g in truth_rows.items()}
+    if set(ag) != set(truth) or any(g["grade"] not in (0, 1) for g in ag.values()):
+        raise ValueError("Incomplete agent grades")
+    agent_grades = {o: g["grade"] for o, g in ag.items()}
+    r = {"vs_expert": agent_as_assertion(ag, truth_rows)}
+    # EvalGen driven by the agent's grades on the same 16 alternating-sampled outputs, scored on expert truth
+    r["evalgen_16_agent"] = align.simulate_evalgen(b, truth, 16, "alternating", thr, grade_source=agent_grades)
+    # Fully automated: agent grades everything (cheap), EvalGen selects on all of them, scored on expert truth
+    sel = align.select_evalgen(b["candidates"], b["results"], agent_grades, thr)
+    r["evalgen_all_agent"] = {"chosen": sel["chosen"], **align.metrics(b["results"], sel["chosen"], truth)}
+    # Disagreement examples
+    r["false_passes"] = [o for o in truth if truth[o] == 0 and agent_grades.get(o) == 1][:20]
+    r["false_fails"] = [{"id": o, "feedback": ag[o]["feedback"]} for o in truth if truth[o] == 1 and agent_grades.get(o) == 0][:20]
+    return r
+
+
 def e3(name, gen="haiku", model="sonnet"):
     truth_rows = load_grades(name, gen); truth = {o: g["grade"] for o, g in truth_rows.items()}
     outs = [o for o in pipeline.load_outputs(name, gen) if o["id"] in truth]
     iso = {o: g["grade"] for o, g in grader.grade_many(pipeline.PROMPTS[name], outs, model=model, mode="isolated").items()}
     fwd_full = grader.grade_many(pipeline.PROMPTS[name], outs, model=model, mode="sequential")
     rev_full = grader.grade_many(pipeline.PROMPTS[name], list(reversed(outs)), model=model, mode="sequential")
+    out = score_e3(name, model, outs, truth, iso, fwd_full, rev_full)
+    (RES / f"e3_{name}.json").write_text(json.dumps(out, indent=1))
+    print(f"[E3 {name}] flips iso/fwd={out['flip_iso_vs_seq_fwd']:.2f} iso/rev={out['flip_iso_vs_seq_rev']:.2f} fwd/rev={out['flip_seq_fwd_vs_rev']:.2f}  bad_rate={ {k: round(v,2) for k,v in out['bad_rate'].items()} }  quartiles fwd={[round(x,2) for x in out['seq_fwd_bad_rate_by_quartile']]}", file=sys.stderr)
+    return out
+
+def score_e3(name, model, outs, truth, iso, fwd_full, rev_full):
     fwd = {o: g["grade"] for o, g in fwd_full.items()}; rev = {o: g["grade"] for o, g in rev_full.items()}
     ids = [o["id"] for o in outs]
     def flips(a, b): return sum(a[o] != b[o] for o in ids) / len(ids)
@@ -96,9 +113,8 @@ def e3(name, gen="haiku", model="sonnet"):
            "seq_fwd_bad_rate_by_quartile": bad_rate_by_position(fwd, ids), "seq_rev_bad_rate_by_quartile": bad_rate_by_position(rev, list(reversed(ids))),
            "accuracy": {"isolated": sum(iso[o] == truth[o] for o in ids) / len(ids), "seq_fwd": sum(fwd[o] == truth[o] for o in ids) / len(ids), "seq_rev": sum(rev[o] == truth[o] for o in ids) / len(ids)},
            "examples_flipped": [{"id": o, "isolated": iso[o], "seq_fwd": fwd[o], "seq_rev": rev[o], "expert": truth[o], "fwd_feedback": fwd_full[o]["feedback"]} for o in ids if len({iso[o], fwd[o], rev[o]}) > 1][:15]}
-    (RES / f"e3_{name}.json").write_text(json.dumps(out, indent=1))
-    print(f"[E3 {name}] flips iso/fwd={out['flip_iso_vs_seq_fwd']:.2f} iso/rev={out['flip_iso_vs_seq_rev']:.2f} fwd/rev={out['flip_seq_fwd_vs_rev']:.2f}  bad_rate={ {k: round(v,2) for k,v in out['bad_rate'].items()} }  quartiles fwd={[round(x,2) for x in out['seq_fwd_bad_rate_by_quartile']]}", file=sys.stderr)
     return out
+
 
 def grade_first_suggest(name, gen="haiku", model="opus"):
     """Does the 'Grade First' path surface the new failure type the paper-era criteria miss?"""

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "flask",
+  "functions": {
+    "app.py": {
+      "maxDuration": 300,
+      "includeFiles": "{ui/**,data/outputs/product__haiku.jsonl}",
+      "excludeFiles": "{.venv/**,data/cache/**,data/local_cache/**,data/sessions/**,data/raw/**,data/outputs/control/**,data/outputs/medical__haiku.jsonl,data/medical.jsonl,data/products.jsonl,data/assertions/**,data/grades/**,results/**,tests/**,scripts/**}"
+    }
+  }
+}

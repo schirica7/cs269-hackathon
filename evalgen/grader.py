@@ -22,7 +22,7 @@ def _body(pipeline_prompt: str, vars: dict, output: str) -> str:
             f"RESPONSE TO GRADE:\n```\n{output}\n```")
 
 def grade_many(pipeline_prompt: str, outputs: list[dict], model: str = "sonnet", mode: str = "isolated",
-               criteria: list[dict] | None = None, history_k: int = 8, workers: int = 8) -> dict:
+               criteria: list[dict] | None = None, history_k: int = 8, workers: int = 8, cache_only: bool = False) -> dict:
     """Returns {output_id: {"grade": 1/0, "feedback": str}}"""
     crit_txt = ""
     if mode == "criteria" and criteria:
@@ -30,7 +30,7 @@ def grade_many(pipeline_prompt: str, outputs: list[dict], model: str = "sonnet",
                    "\n".join(f"- {c['title']}: {c['description']}" for c in criteria)
     if mode in ("isolated", "criteria"):
         jobs = [{"prompt": _body(pipeline_prompt, o["vars"], o["output"]) + crit_txt + "\n\nGrade this response.",
-                 "system": SYSTEM, "model": model, "schema": GRADE_SCHEMA, "tag": f"grader-{mode}"} for o in outputs]
+                 "system": SYSTEM, "model": model, "schema": GRADE_SCHEMA, "tag": f"grader-{mode}", "cache_only": cache_only} for o in outputs]
         res = llm.complete_many(jobs, workers=workers, desc=f"grader {model}/{mode}")
         return {o["id"]: {"grade": int(bool(r["structured"]["good"])), "feedback": r["structured"]["feedback"]} if r.get("structured")
                 else {"grade": None, "feedback": r.get("error", "")} for o, r in zip(outputs, res)}
@@ -43,7 +43,7 @@ def grade_many(pipeline_prompt: str, outputs: list[dict], model: str = "sonnet",
                 f"--- RESPONSE {i+1} ({'GOOD' if g['grade'] else 'BAD'}; feedback: {g['feedback']}):\n{g['output'][:700]}" for i, g in enumerate(hist[-history_k:]))
             h += "\n\nStay consistent with your previous verdicts where appropriate."
         r = llm.complete(_body(pipeline_prompt, o["vars"], o["output"]) + h + "\n\nGrade this response.", system=SYSTEM,
-                         model=model, schema=GRADE_SCHEMA, tag="grader-sequential")
+                         model=model, schema=GRADE_SCHEMA, tag="grader-sequential", cache_only=cache_only)
         g = {"grade": int(bool(r["structured"]["good"])), "feedback": r["structured"]["feedback"]}
         out[o["id"]] = g; hist.append({**g, "output": o["output"]})
     return out

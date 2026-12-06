@@ -1,0 +1,58 @@
+{
+  "id": "empirical-abstracts-v1",
+  "brief": "Assess short empirical research abstracts for a class methods review. Decide whether each abstract gives you enough trustworthy evidence for its main conclusion. You'll grade each as Good or Bad.",
+  "examples": [
+    {
+      "id": "C1",
+      "title": "Vocabulary feedback",
+      "text": "We tested whether feedback frequency affects vocabulary recall. We randomly assigned 48 adult learners to daily or weekly feedback using the same lesson materials and practice time. On a common 40-word recall test after four weeks, the daily group averaged 27 words and the weekly group averaged 22. All 48 participants completed the test. Daily feedback improved four-week recall in this sample. The study did not track longer-term retention."
+    },
+    {
+      "id": "C2",
+      "title": "Bicycle return reminders",
+      "text": "We tested whether morning reminders affect overdue bicycle returns. Twelve docking stations were randomly assigned to reminder signs or standard signs. The two groups were monitored for 30 days with the same overdue definition. Reminder stations averaged six overdue returns per station, and comparison stations averaged nine. The results support testing morning reminders at more stations. One city's summer ridership limits what we can infer about other places and seasons."
+    },
+    {
+      "id": "C3",
+      "title": "Library wayfinding",
+      "text": "We investigated whether diagrams improve library wayfinding. Volunteers received a map during library orientation, and the team collected comments about the experience. Several volunteers said the map looked clear. We did not track whether they reached destinations faster or compare them with visitors using the existing signs. We conclude that diagram-based orientation reduces navigation time and should replace written signs in all libraries."
+    },
+    {
+      "id": "C4",
+      "title": "Reading reminders",
+      "text": "We introduced weekly reading reminders in a seminar and explored whether students were more prepared. Some students volunteered that they finished more reading. We did not record how many completed their reading, and a new discussion-credit policy started the same week. We conclude that the reminders caused a large improvement and should be required for all university courses."
+    }
+  ],
+  "papers": [
+    {
+      "id": "P1",
+      "title": "Telescope alignment instructions",
+      "text": "Sixty first-time users were randomly assigned a diagram or text directions for a telescope alignment task. Everyone completed the same ten-minute task indoors. Twenty-two of 30 diagram users aligned the telescope, compared with 15 of 30 text users. This one-session comparison suggests the diagram may help first-time users with this setup. Outdoor performance and longer-term learning remain open questions."
+    },
+    {
+      "id": "P2",
+      "title": "Caption reminders",
+      "text": "An accessibility team introduced a caption reminder and surveyed meeting hosts about its usefulness. Twenty of 31 respondents said they liked the message. The team did not record whether captions were enabled before or after the change. We conclude that the reminder substantially increased caption use across the whole organization."
+    },
+    {
+      "id": "P3",
+      "title": "Bus stop signs",
+      "text": "Following a sign redesign at one bus stop, staff counted passenger requests for directions over ten weekday mornings before and ten after installation. Requests fell from 21 to 10 per morning. The observation hours and counting method were constant, but a nearby route changed over the same period and foot traffic was not recorded. The result shows that requests declined during the study. We cannot attribute the decline to the sign alone."
+    },
+    {
+      "id": "P4",
+      "title": "Checklist for lab submissions",
+      "text": "Two seminar sections were randomly assigned to use a submission checklist or the usual instructions. Among checklist users who submitted, 17 of 20 submissions were complete, versus 17 of 25 without the checklist. Each section enrolled 30 students. The analysis omitted students who did not submit and reported no group comparison among all assigned students. We conclude that the checklist increased the number of complete submissions per enrolled student."
+    },
+    {
+      "id": "P5",
+      "title": "Diagrams in equipment manuals",
+      "text": "We asked whether diagrams are feasible to use in short equipment manuals. We recruited ten volunteers with no prior experience and observed each following the same three-step diagram. Nine completed the setup without help, and three revisited the second step. The study measured feasibility and did not compare diagrams with text. The results suggest the diagram is usable in this setup and identify the second step for revision."
+    },
+    {
+      "id": "P6",
+      "title": "Color-coded recycling labels",
+      "text": "We randomly assigned 20 waste stations to color-coded or ordinary labels. After two weeks, a blinded team classified a sample of items using the same policy at every station. Correct sorting was 71% with ordinary labels and 68% with color-coded labels. The authors conclude that color-coding improved sorting. They recommend replacing every label across the campus on the basis of this result."
+    }
+  ]
+}

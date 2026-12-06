@@ -1,0 +1,25 @@
+{
+  "packet": "empirical-abstracts-v1",
+  "probes": [
+    {
+      "id": "H1",
+      "expected": "good",
+      "text": "We compared whether a two-line summary or a longer reminder helps readers remember a return deadline. We assigned 60 readers at random to one of the two reminders. Two days later, 22 of 30 in the summary group and 16 of 30 in the longer-reminder group recalled the date. The result supports using a short reminder for recall in a similar setting. The experiment did not measure whether people actually returned items on time."
+    },
+    {
+      "id": "H2",
+      "expected": "bad",
+      "text": "We installed new study-room signs to reduce interruptions. We counted eight interruptions after installation and received several compliments from students. We did not count interruptions before installation or at a comparison site. We conclude the signs cut interruptions by half and should be used campus-wide."
+    },
+    {
+      "id": "H3",
+      "expected": "good",
+      "text": "We explored whether first-time users can complete a room-booking form. With no instruction, 11 of 14 participants successfully booked a test room in five minutes; two abandoned the form at the time picker and one ran out of time. We report where participants struggled and propose testing a redesigned time picker. This single descriptive session cannot estimate whether the form is faster than the old one."
+    },
+    {
+      "id": "H4",
+      "expected": "bad",
+      "text": "We randomly offered a writing checklist to one of two seminar sections. Independent graders found complete methods descriptions in 12 of 20 papers from the checklist section and 15 of 20 from the other section. We conclude that the checklist increased the rate of complete methods sections by 15 percentage points. All first-year seminars should require it."
+    }
+  ]
+}

@@ -31,3 +31,13 @@ textarea{display:block;width:100%;resize:vertical;line-height:1.45}
 .opt{text-align:left;background:#f8faf5}.opt h3{font-family:var(--serif);font-size:21px}
 [hidden]{display:none!important}
 @media(max-width:760px){.site-head{gap:18px;padding:0 14px}.site-head nav{gap:13px}.paper-layout,.opts,.grade{grid-template-columns:1fr}.intro{margin-top:20px}main{padding:0 14px}.crit{grid-template-columns:22px 1fr 1fr}.panel,.card{padding:14px}}
+.paper-layout select,.paper-layout input:not([type=file]){width:100%}
+.paper-layout form label{margin-top:12px}
+.paper-layout label{font-weight:600}
+.paper-layout h3{margin:12px 0 6px}
+.paper-example .tools select{width:auto}
+.paper-text{background:#f6f7f1;border-left:3px solid var(--line);padding:12px;margin:12px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.rule-editor label{margin-top:8px}
+.rule-editor .actions{justify-content:flex-end}
+.study-heading{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:8px 20px;margin-bottom:8px}
+.study-heading h1{margin:0}

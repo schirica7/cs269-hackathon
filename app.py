@@ -7,7 +7,6 @@ from flask import Flask, jsonify, redirect, request, send_from_directory
 from werkzeug.exceptions import HTTPException
 
 from evalgen import papers
-from evalgen.hosted import BrowserControl, BrowserState
 
 UI = Path(__file__).resolve().parent / "ui"
 app = Flask(__name__, static_folder=None)
@@ -67,15 +66,12 @@ def home():
 @app.get("/control")
 @app.get("/experiment")
 def page():
-    if request.path == "/experiment":
-        return send_from_directory(UI, "experiment.html")
-    source = (UI / "index.html").read_text(encoding="utf-8")
-    return source.replace("<body>", '<body data-hosted="true">', 1)
+    return send_from_directory(UI, "experiment.html")
 
 
 @app.get("/ui/<path:name>")
 def assets(name):
-    if name not in ("site.css", "papers.js", "control-session.js", "sample-papers.json"):
+    if name not in ("site.css", "papers.js", "pilot-papers.json"):
         return jsonify(error="Not found."), 404
     return send_from_directory(UI, name)
 
@@ -92,27 +88,10 @@ def extract_pdf():
     return {"text": papers.pdf_text(request.get_data())}
 
 
-@app.post("/api/papers/learn")
-def learn_paper_rubric():
-    return papers.learn(request_object().get("examples"), model_name())
-
-
-@app.post("/api/papers/grade")
-def grade_paper():
-    body = request_object()
-    return papers.grade(body.get("rubric"), body.get("text"), model_name())
-
-
-@app.post("/api/control/<path:operation>")
-def control(operation):
-    body = request_object()
-    snapshot = body.get("session", {})
-    payload = body.get("input", {})
-    if not isinstance(snapshot, dict) or not isinstance(payload, dict):
-        raise ValueError("Expected a control session and input.")
-    state = BrowserState(model_name(), snapshot)
-    result, code = BrowserControl(state, operation).dispatch(payload)
-    return jsonify(data=result, session=state.snapshot()), code
+@app.post("/api/papers/<action>")
+def paper_workflow(action):
+    model = model_name()
+    return papers.workflow(action, request_object(), model, model)
 
 
 def request_object():

@@ -6,8 +6,7 @@ data/local_cache/
 data/sessions/
 data/.llm_cwd/
 data/raw/
-data/outputs/control/
-data/outputs/medical__haiku.jsonl
+data/outputs/
 data/medical.jsonl
 data/products.jsonl
 data/assertions/
@@ -16,3 +15,5 @@ results/
 tests/
 scripts/
 REPORT.md
+
+data/paper-pilot-probes.json

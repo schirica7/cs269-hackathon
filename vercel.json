@@ -4,8 +4,8 @@
   "functions": {
     "app.py": {
       "maxDuration": 300,
-      "includeFiles": "{ui/**,data/outputs/product__haiku.jsonl}",
-      "excludeFiles": "{.venv/**,data/cache/**,data/local_cache/**,data/sessions/**,data/raw/**,data/outputs/control/**,data/outputs/medical__haiku.jsonl,data/medical.jsonl,data/products.jsonl,data/assertions/**,data/grades/**,results/**,tests/**,scripts/**}"
+      "includeFiles": "{ui/experiment.html,ui/papers.js,ui/site.css,ui/pilot-papers.json}",
+      "excludeFiles": "{.venv/**,data/**,results/**,tests/**,scripts/**,ui/index.html,ui/control-session.js,ui/sample-papers.json}"
     }
   }
 }

@@ -1,23 +1,55 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Paper experiment · EvalAGenT</title><link rel="stylesheet" href="/ui/site.css"></head>
+<title>Paper grading · EvalAGenT</title><link rel="stylesheet" href="/ui/site.css"></head>
 <body>
-<header class="site-head"><a class="brand" href="/control">EvalAGenT</a><nav aria-label="Versions"><a href="/control">Control</a><a href="/experiment" aria-current="page">Experiment</a></nav></header>
+<header class="site-head"><a class="brand" href="/control">EvalAGenT</a><nav aria-label="Versions"><a id="nav-control" href="/control">Control</a><a id="nav-experiment" href="/experiment">Experiment</a></nav></header>
 <main>
-<div class="intro"><h1>Learn a paper rubric</h1><p>Label examples of good and bad papers. The evaluator infers what distinguishes them, then grades new papers against the same criteria.</p><p id="paper-model" class="muted" hidden></p></div>
+<div class="intro">
+<div class="study-heading"><h1 id="study-title">Grade research papers</h1><button id="reset-progress" type="button">Reset progress</button></div>
+<p id="study-intro"></p><p id="paper-model" class="muted" hidden></p>
+<p id="reset-status" class="error" role="status" hidden></p>
+</div>
 <div class="paper-layout">
-<section class="panel"><h2>Calibration papers</h2><p class="muted">Use text, Markdown or a PDF with selectable text. Include at least one example of each grade.</p>
-<div id="examples"></div>
-<div class="actions"><button id="add">Add paper</button><button id="samples">Load sample abstracts</button><button id="learn" class="primary">Learn rubric</button></div>
+<div>
+<section class="panel"><h2>Assignment</h2><p id="brief"></p>
+<div id="calibration" hidden><h3>Calibration examples</h3><p class="muted">Label two papers Good and two Bad. Use the included abstracts or paste in four of your own.</p><div id="examples"></div><button id="samples" type="button">Load calibration abstracts</button></div>
+<div class="actions"><button id="learn" class="primary" disabled>Start rubric</button></div>
 <div id="learn-status" class="status" role="status"></div>
 </section>
+<section id="rubric-panel" class="panel" hidden><h2>Rubric <span class="tag" id="rubric-version"></span></h2>
+<div id="rules"></div>
+<div id="revision" hidden>
+<label for="revision-reason">What prompted the change? (optional)</label><textarea id="revision-reason" rows="2" maxlength="1200"></textarea>
+<div class="actions"><button id="add-criterion" type="button">Add criterion</button><button id="cancel-revision" type="button">Cancel</button><button id="save-rubric" type="button" class="primary">Save revision</button></div>
+</div>
+<div class="actions" id="revise-actions" hidden><button id="edit-rubric" type="button">Revise rubric</button></div>
+<div id="rubric-status" class="status" role="status"></div>
+</section>
+</div>
 <div>
-<section class="panel"><h2>Learned rubric</h2><div id="rules"></div></section>
-<section class="panel"><h2>Grade a new paper</h2><p class="muted">A paper passes when it meets every criterion.</p>
-<label for="target">Paper text</label><textarea id="target" rows="7" placeholder="Paste a paper the evaluator has not seen."></textarea>
-<label class="file">Read from file <input id="target-file" type="file" accept=".txt,.md,.pdf"></label>
-<div class="actions"><button class="primary" id="grade" disabled>Grade paper</button></div>
+<section class="panel"><h2>Grade a paper</h2>
+<label for="paper-choice">Paper</label><select id="paper-choice" disabled></select>
+<div id="packet-text" class="paper-text" hidden></div>
+<div id="custom-paper" hidden>
+<label for="target">Paper text</label><textarea id="target" rows="6" placeholder="Paste an unseen paper or generate a practice paper."></textarea>
+<div class="actions"><button id="generate" type="button">Generate practice paper</button><label class="file">Read from file <input id="target-file" type="file" accept=".txt,.md,.pdf"></label></div>
+</div>
+<label for="human-grade">Your initial grade</label>
+<p class="muted">Grade using the assignment brief. After you submit, you can see the rubric and the model’s verdict.</p>
+<select id="human-grade"><option value="">Choose your verdict</option><option value="good">Good</option><option value="bad">Bad</option><option value="unsure">Unsure</option></select>
+<div class="actions"><button class="primary" id="grade" disabled>Submit grade and compare</button></div>
 <div class="status" id="grade-status" role="status"></div><div id="assessment" aria-live="polite"></div>
-</section></div>
+</section>
+<section class="panel">
+<h2>Post-task survey</h2><p class="muted">After you finish the shared papers, download your session and send the file to the organizer.</p>
+<form id="survey">
+<label for="participant">Participant ID</label><input id="participant" name="participant_id" autocomplete="off" maxlength="32" required>
+<label for="change-frequency">How often did a new paper make you want to revise the rubric?</label><select id="change-frequency" name="revision_frequency" required></select>
+<label for="alignment">How well did the final evaluator reflect your grading standards?</label><select id="alignment" name="perceived_alignment" required></select>
+<label for="trigger">Which paper made you reconsider a criterion, and what would you change? (optional)</label><textarea id="trigger" name="revision_trigger" rows="3" maxlength="2000"></textarea>
+<div class="actions"><button class="primary" id="export-session" type="submit">Download session</button></div>
+</form><div id="survey-status" class="status" role="status"></div>
+</section>
+</div>
 </div>
 </main><script src="/ui/papers.js"></script></body></html>

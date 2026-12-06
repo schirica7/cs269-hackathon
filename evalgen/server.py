@@ -1,8 +1,4 @@
-"""EvalGen interface revibe: Wizard (Infer / Manual / Grade First) -> Pick Criteria -> Grade -> Report Card -> Table View.
-
-Run:  python3 -m evalgen.server --pipeline medical --gen haiku   then open http://localhost:8765
-Control grades are saved in a versioned local session. The experiment carries its rubric in the browser.
-"""
+"""Local paper-study server and the original EvalGen control implementation."""
 from __future__ import annotations
 import argparse, hashlib, json, threading, sys
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -136,8 +132,6 @@ class State:
                 "rows": [{"id": o["id"], "output": o["output"], "grade": self.grades.get(o["id"], {}).get("grade"),
                           "cells": {c["id"]: self.results.get(c["id"], {}).get(o["id"]) for c in cols}} for o in self.outputs]}
 
-S: State = None
-
 class ControlAPI:
     def get_control(self):
         if self.path == "/api/state":
@@ -155,10 +149,9 @@ class ControlAPI:
         self._json({"error": "not found"}, 404)
 
     def post_json(self, body):
-        if self.path == "/api/papers/learn":
-            return self._json(papers.learn(body.get("examples"), self.state.synth_model))
-        if self.path == "/api/papers/grade":
-            return self._json(papers.grade(body.get("rubric"), body.get("text"), self.state.grader_model))
+        if self.path.startswith("/api/papers/"):
+            return self._json(papers.workflow(self.path.rsplit("/", 1)[-1], body,
+                                               self.state.synth_model, self.state.grader_model))
         if self.path == "/api/agent-grade":
             row = self.state.by_id[body["id"]]
             mode = "criteria" if self.state.criteria else "isolated"
@@ -207,10 +200,9 @@ class ControlAPI:
             return self._json({"ok": True})
         self._json({"error": "not found"}, 404)
 
-class H(ControlAPI, BaseHTTPRequestHandler):
-    @property
-    def state(self):
-        return S
+class H(BaseHTTPRequestHandler):
+    synth_model = llm.DEFAULT_LIVE_MODEL
+    grader_model = llm.DEFAULT_LIVE_MODEL
 
     def log_message(self, *a): pass
     def _json(self, obj, code=200):
@@ -225,21 +217,26 @@ class H(ControlAPI, BaseHTTPRequestHandler):
 
     def do_GET(self):
         path = urlsplit(self.path).path.rstrip("/") or "/"
-        pages = {"/": ("ui/index.html", "text/html"), "/index.html": ("ui/index.html", "text/html"),
-                 "/control": ("ui/index.html", "text/html"), "/experiment": ("ui/experiment.html", "text/html"),
-                 "/ui/sample-papers.json": ("ui/sample-papers.json", "application/json"),
-                 "/ui/site.css": ("ui/site.css", "text/css"), "/ui/papers.js": ("ui/papers.js", "text/javascript"),
-                 "/ui/control-session.js": ("ui/control-session.js", "text/javascript")}
+        if path == "/":
+            self.send_response(302)
+            self.send_header("Location", "/control")
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+            return
+        pages = {"/control": ("ui/experiment.html", "text/html"), "/experiment": ("ui/experiment.html", "text/html"),
+                 "/ui/pilot-papers.json": ("ui/pilot-papers.json", "application/json"),
+                 "/ui/site.css": ("ui/site.css", "text/css"), "/ui/papers.js": ("ui/papers.js", "text/javascript")}
         if path in pages:
             filename, content_type = pages[path]
             return self._page((ROOT / filename).read_bytes(), content_type)
         if path == "/api/papers/model":
-            return self._json({"model": S.synth_model, "grader": S.grader_model, "max_pdf_bytes": MAX_PDF_BYTES})
-        with S.lock:
-            return self.get_control()
+            return self._json({"model": self.synth_model, "grader": self.grader_model, "max_pdf_bytes": MAX_PDF_BYTES})
+        return self._json({"error": "not found"}, 404)
 
     def do_POST(self):
         try:
+            if not self.path.startswith("/api/papers/"):
+                return self._json({"error": "not found"}, 404)
             origin = self.headers.get("Origin")
             if origin and urlsplit(origin).netloc != self.headers.get("Host"):
                 return self._json({"error": "Cross-origin requests are disabled."}, 403)
@@ -255,24 +252,25 @@ class H(ControlAPI, BaseHTTPRequestHandler):
             body = json.loads(raw or b"{}")
             if not isinstance(body, dict):
                 raise ValueError("Expected a JSON object.")
-            return self.post_json(body)
+            action = self.path.rsplit("/", 1)[-1]
+            return self._json(papers.workflow(action, body, self.synth_model, self.grader_model))
         except (ValueError, KeyError, TypeError) as exc:
             return self._json({"error": str(exc)}, 400)
         except RuntimeError as exc:
             return self._json({"error": str(exc)}, 502)
 
 def main():
-    global S
-    ap = argparse.ArgumentParser(); ap.add_argument("--pipeline", choices=list(pipeline.PROMPTS), default="product"); ap.add_argument("--gen", default="haiku")
+    ap = argparse.ArgumentParser()
     ap.add_argument("--port", type=int, default=8765); ap.add_argument("--synth-model"); ap.add_argument("--grader-model")
     models = ap.add_mutually_exclusive_group()
     models.add_argument("--model", default=llm.DEFAULT_LIVE_MODEL, help="Model for live criteria and grading")
     models.add_argument("--local-model", help="Ollama model tag for live criteria and grading")
     a = ap.parse_args()
     model = "ollama/" + a.local_model if a.local_model else a.model
-    S = State(a.pipeline, a.gen, a.synth_model or model, a.grader_model or model)
+    H.synth_model = a.synth_model or model
+    H.grader_model = a.grader_model or model
     server = ThreadingHTTPServer(("127.0.0.1", a.port), H)
-    print(f"EvalAGenT on http://localhost:{a.port}  ({a.pipeline}, {len(S.outputs)} outputs)", file=sys.stderr)
+    print(f"EvalAGenT on http://localhost:{a.port}", file=sys.stderr)
     server.serve_forever()
 
 if __name__ == "__main__": main()
